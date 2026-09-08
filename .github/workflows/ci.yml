@@ -19,7 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - {uses: actions/checkout@v4}
-      - {run: docker compose build}
+      - {uses: actions/setup-python@v5, with: {python-version: "3.12"}}
+      - {run: pip install -r requirements.txt}
+      - {run: docker compose config --quiet && docker compose build api-gateway}
       - {run: python ml/training/train_v2.py --samples 2000}
       - {run: pytest -q tests/integration tests/e2e}
   production:
