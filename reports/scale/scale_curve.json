@@ -1,0 +1,58 @@
+[
+  {
+    "run": "compose-r50.json",
+    "workers": null,
+    "rate": 50,
+    "input_rate": null,
+    "actual_rate": 2.8,
+    "p50_ms": 5051.3,
+    "p95_ms": 42464.3,
+    "p99_ms": 54681.0,
+    "error_rate": 0.24224,
+    "seconds": 752.0,
+    "cpu_percent": null,
+    "memory_mb": null
+  },
+  {
+    "run": "workers-1.json",
+    "workers": 1,
+    "rate": null,
+    "input_rate": 6.9,
+    "actual_rate": 6.9,
+    "p50_ms": 2660.7,
+    "p95_ms": 5032.5,
+    "p99_ms": 5839.8,
+    "error_rate": 0.0,
+    "seconds": 144.0,
+    "cpu_percent": null,
+    "memory_mb": null
+  },
+  {
+    "run": "workers-2.json",
+    "workers": 2,
+    "rate": null,
+    "input_rate": 7.5,
+    "actual_rate": 7.5,
+    "p50_ms": 2375.6,
+    "p95_ms": 4784.9,
+    "p99_ms": 6420.2,
+    "error_rate": 0.0,
+    "seconds": 79.6,
+    "cpu_percent": null,
+    "memory_mb": null
+  },
+  {
+    "run": "workers-4.json",
+    "workers": 4,
+    "rate": null,
+    "input_rate": 12.8,
+    "actual_rate": 12.8,
+    "p50_ms": 1409.3,
+    "p95_ms": 2634.4,
+    "p99_ms": 3639.8,
+    "error_rate": 0.0,
+    "seconds": 62.6,
+    "cpu_percent": null,
+    "memory_mb": null
+  }
+]

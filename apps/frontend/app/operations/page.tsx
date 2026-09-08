@@ -1,0 +1,3 @@
+"use client";import{useEffect,useState}from"react";import Nav from"../../components/Nav";
+export default function P(){const[d,setD]=useState<any>({});useEffect(()=>{fetch("http://localhost:8000/api/v1/dlq",{headers:{"X-API-Key":"chronos-dev-key"}}).then(r=>r.json()).then(setD).catch(()=>{})},[]);
+return(<div><Nav/><h2>Operations (DLQ)</h2><div style={{fontSize:12}}>DLQ depth: {(d.dlq||[]).length} · retry: POST /api/v1/dlq/{"{id}"}/retry (incident:manage) · discard: .../discard</div></div>)}

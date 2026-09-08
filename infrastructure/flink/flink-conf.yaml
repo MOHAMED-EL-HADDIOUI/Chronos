@@ -1,0 +1,16 @@
+jobmanager.rpc.address: flink-jobmanager
+parallelism.default: 4
+# Checkpointing (spec 13): 60s interval, 10min timeout, 2 concurrent max, S3/MinIO backend
+execution.checkpointing.interval: 60s
+execution.checkpointing.timeout: 10min
+execution.checkpointing.max-concurrent-checkpoints: 2
+execution.checkpointing.unaligned.enabled: true
+state.backend: hashmap
+state.checkpoints.dir: s3://chronos-checkpoints/flink
+state.savepoints.dir: s3://chronos-checkpoints/savepoints
+restart-strategy: exponential-delay
+restart-strategy.exponential-delay.initial-backoff: 10s
+restart-strategy.exponential-delay.max-backoff: 5min
+restart-strategy.exponential-delay.attempts: 10
+taskmanager.numberOfTaskSlots: 4
+state.ttl: 24h

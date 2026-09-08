@@ -1,0 +1,5 @@
+run,workers,rate,input_rate,actual_rate,p50_ms,p95_ms,p99_ms,error_rate,seconds,cpu_percent,memory_mb
+compose-r50.json,,50,,2.8,5051.3,42464.3,54681.0,0.24224,752.0,,
+workers-1.json,1,,6.9,6.9,2660.7,5032.5,5839.8,0.0,144.0,,
+workers-2.json,2,,7.5,7.5,2375.6,4784.9,6420.2,0.0,79.6,,
+workers-4.json,4,,12.8,12.8,1409.3,2634.4,3639.8,0.0,62.6,,

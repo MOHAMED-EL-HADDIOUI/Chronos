@@ -1,0 +1,3 @@
+"use client";import{useEffect,useState}from"react";import Nav from"../../components/Nav";
+export default function P(){const[m,setM]=useState<any>({});useEffect(()=>{fetch("http://localhost:8000/api/v1/admin/connectors",{headers:{"X-API-Key":"chronos-dev-key"}}).then(r=>r.json()).then(setM).catch(()=>{})},[]);
+return(<div><Nav/><h2>Security (roles·permissions·keys·audit, no secrets exposed)</h2><div className="card" style={{fontSize:12}}><div>Roles: ADMIN ENGINEER ML_ENGINEER ANALYST OPERATOR AUDITOR VIEWER</div><div>Perms: model:read model:deploy policy:write decision:override incident:manage audit:read</div><pre>{JSON.stringify(m,null,2)}</pre></div></div>)}

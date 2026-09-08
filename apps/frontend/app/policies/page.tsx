@@ -1,0 +1,3 @@
+"use client";import{useEffect,useState}from"react";import Nav from"../../components/Nav";
+export default function P(){const[d,setD]=useState<any>({});useEffect(()=>{fetch("http://localhost:8000/api/v1/policies",{headers:{"X-API-Key":"chronos-dev-key"}}).then(r=>r.json()).then(setD).catch(()=>{})},[]);
+return(<div><Nav/><h2>Policies (versioned, tenant-scoped)</h2>{(d.policies||[]).map((p:any)=>(<div className="card" key={p.id} style={{marginBottom:8,fontSize:12}}><b>{p.id}</b> v{p.version} → {p.outcome?.action} · human:{String(p.human_approval)}<pre>{JSON.stringify(p.conditions)}</pre></div>))}</div>)}

@@ -1,0 +1,4 @@
+"use client";import{useEffect,useState}from"react";import Nav from"../../components/Nav";
+export default function P(){const[m,setM]=useState<any>({});useEffect(()=>{fetch("http://localhost:8000/api/v1/metrics",{headers:{"X-API-Key":"chronos-dev-key"}}).then(r=>r.json()).then(setM).catch(()=>{})},[]);
+const C=[["EVENTS/SEC",m.events_per_sec],["PROCESSED",m.processed],["DLQ",m.failed],["PIPELINE",m.pipeline],["KAFKA LAG",JSON.stringify(m.kafka_lag||{})]];
+return(<div><Nav/><h2>Command Center</h2><div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:12}}>{C.map(([k,v])=>(<div className="card" key={k as string}><div style={{opacity:.6,fontSize:12}}>{k}</div><div style={{fontSize:20,fontWeight:700}}>{String(v??"—")}</div></div>))}</div></div>)}

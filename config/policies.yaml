@@ -1,0 +1,21 @@
+policies:
+  - name: critical_fraud_block
+    version: v1
+    conditions: [{feature: fraud_probability, operator: ">=", value: 0.90}]
+    action: {type: BLOCK}
+    require_human_review: false
+  - name: high_risk_review
+    version: v1
+    conditions: [{feature: fraud_probability, operator: ">=", value: 0.70}]
+    action: {type: REVIEW}
+    require_human_review: true
+  - name: iot_critical
+    version: v1
+    conditions: [{feature: anomaly_score, operator: ">=", value: 0.85}]
+    action: {type: CREATE_INCIDENT}
+    require_human_review: true
+  - name: default_allow
+    version: v1
+    conditions: []
+    action: {type: ALLOW}
+    require_human_review: false

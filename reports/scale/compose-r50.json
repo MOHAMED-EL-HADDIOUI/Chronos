@@ -1,0 +1,20 @@
+{
+  "rate": 50,
+  "duration": "60s",
+  "sent": 2855,
+  "actual_rate": 47.5,
+  "p50_ms": 75.3,
+  "p95_ms": 2101.2,
+  "p99_ms": 8499.1,
+  "errors": 1,
+  "error_rate": 0.00035,
+  "actions": {
+    "ALLOW": 2712,
+    "REVIEW": 142
+  },
+  "processed_sum": 8193,
+  "pg_before": 32743,
+  "pg_after": 32782,
+  "pg_added": 39,
+  "seconds": 60.0
+}

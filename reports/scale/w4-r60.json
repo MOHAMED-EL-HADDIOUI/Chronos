@@ -1,0 +1,41 @@
+{
+  "test": "scale",
+  "workers": 4,
+  "rate": 60,
+  "duration": "45s",
+  "domain": "fraud",
+  "env": {
+    "cpu": 8,
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10",
+    "model": "fraud-hgb-4.1.0",
+    "docker": null,
+    "git": null
+  },
+  "input_rate": 12.9,
+  "actual_rate": 12.9,
+  "p50_ms": 13057.7,
+  "p95_ms": 38859.3,
+  "p99_ms": 44575.0,
+  "errors": 0,
+  "error_rate": 0.0,
+  "seconds": 114.7,
+  "sent": 1476,
+  "cpu_percent": 58.0,
+  "memory_mb": 14851,
+  "reconciliation": {
+    "sent": 1476,
+    "processed_sum": 7482,
+    "decisions_visible": 200,
+    "note": "per-worker in-mem counters; shared-nothing processes. audit persisted per-worker sqlite."
+  },
+  "verdict": {
+    "PASS": false,
+    "targets": {
+      "throughput": 10000,
+      "max_error_rate": 0.001,
+      "max_p95_ms": 250,
+      "max_consumer_lag": 10000
+    }
+  }
+}

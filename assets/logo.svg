@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e14"/>
+      <stop offset="1" stop-color="#141b29"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#e6edf3"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="232" height="232" rx="48" fill="url(#bg)" stroke="#1f2937" stroke-width="2"/>
+  <circle cx="120" cy="104" r="58" fill="none" stroke="url(#ring)" stroke-width="7"/>
+  <g stroke="#e6edf3" stroke-width="4" stroke-linecap="round">
+    <line x1="120" y1="56" x2="120" y2="66"/>
+    <line x1="120" y1="142" x2="120" y2="152"/>
+    <line x1="72" y1="104" x2="82" y2="104"/>
+    <line x1="158" y1="104" x2="168" y2="104"/>
+  </g>
+  <line x1="120" y1="104" x2="120" y2="72" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/>
+  <line x1="120" y1="104" x2="143" y2="115" stroke="#a78bfa" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="120" cy="104" r="6" fill="#e6edf3"/>
+  <polyline points="52,178 92,178 104,162 118,192 132,170 144,178 188,178" fill="none" stroke="url(#pulse)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="120" y="216" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" letter-spacing="4" fill="#e6edf3">CHRONOS</text>
+</svg>

@@ -1,0 +1,8 @@
+"use client";import{useState}from"react";import Nav from"../../components/Nav";
+const H={"X-API-Key":"chronos-dev-key"} as any;
+export default function P(){const[l,setL]=useState<any[]>([]);const[iid,setI]=useState("");const[to,setTo]=useState("INVESTIGATING");
+const list=()=>fetch("http://localhost:8006/api/v1/incidents",{headers:H}).then(r=>r.json()).then(d=>setL(d.incidents||[])).catch(()=>setL([]));
+const create=()=>fetch("http://localhost:8006/api/v1/incidents",{method:"POST",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify({severity:"HIGH",title:"manual",entities:[],events:[]})}).then(list).catch(()=>{});
+const trans=()=>fetch(`http://localhost:8006/api/v1/incidents/${iid}/transition?to=${to}`,{method:"POST",headers:H}).then(list).catch(()=>{});
+return(<div><Nav/><h2>Incidents (assign·escalate·ack·resolve·close audited)</h2><button onClick={create}>create</button> <button onClick={list}>refresh</button><input value={iid} onChange={e=>setI(e.target.value)} placeholder="INC-id"/><select value={to} onChange={e=>setTo(e.target.value)}>{["OPEN","INVESTIGATING","MITIGATED","RESOLVED","CLOSED"].map(s=>(<option key={s}>{s}</option>))}</select><button onClick={trans}>transition</button>
+{l.map((x:any)=>(<div className="card" key={x.incident_id} style={{marginTop:8,fontSize:12}}><b>{x.incident_id}</b> {x.severity} {x.status}<div>timeline: {(x.timeline||[]).map((t:any)=>t.note).join(" → ")}</div></div>))}</div>)}

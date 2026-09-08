@@ -1,0 +1,2 @@
+# PRODUCTION
+Profiles: compose (dev) / compose.production (replicas+infra) / K8s hardened+KEDA / Terraform AWS. Zero-downtime: compatible schema → deploy → health → shift → monitor. Images tagged by git-sha (never :latest in prod).

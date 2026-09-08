@@ -1,0 +1,3 @@
+global: {scrape_interval: 15s}
+scrape_configs:
+ - {job_name: chronos, static_configs: [{targets: ["api-gateway:8000","event-gateway:8001","prediction-service:8003"]}]}

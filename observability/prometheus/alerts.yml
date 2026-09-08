@@ -1,0 +1,11 @@
+groups:
+- name: chronos-slo
+  rules:
+  - {alert: KafkaLagHigh, expr: kafka_consumer_lag > 10000, for: 5m}
+  - {alert: ConsumerStopped, expr: increase(events_processed_total[5m]) == 0, for: 10m}
+  - {alert: DLQSpike, expr: increase(events_failed_total[5m]) > 100, for: 5m}
+  - {alert: APILatencyHigh, expr: histogram_quantile(0.95, decision_latency) > 0.25, for: 5m}
+  - {alert: MLLatencyHigh, expr: histogram_quantile(0.95, model_inference_latency) > 0.1, for: 5m}
+  - {alert: LLMTimeoutSpike, expr: increase(llm_fallbacks[5m]) > 50, for: 5m}
+  - {alert: DecisionErrors, expr: increase(decision_errors[5m]) > 10, for: 5m}
+  - {alert: ModelDrift, expr: increase(events_failed_total[30m]) > 500, for: 15m}

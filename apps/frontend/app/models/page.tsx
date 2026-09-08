@@ -1,0 +1,5 @@
+"use client";import{useEffect,useState}from"react";import Nav from"../../components/Nav";
+export default function P(){const[d,setD]=useState<any>({});const[dr,setDr]=useState<any>({});
+useEffect(()=>{fetch("http://localhost:8003/models",{headers:{"X-API-Key":"chronos-dev-key"}}).then(r=>r.json()).then(setD).catch(()=>setD({note:"start prediction-service :8003"}));
+fetch("http://localhost:8000/api/v1/monitoring/drift",{headers:{"X-API-Key":"chronos-dev-key"}}).then(r=>r.json()).then(setDr).catch(()=>{})},[]);
+return(<div><Nav/><h2>Models (versions·canary·shadow·drift·rollback)</h2><pre style={{fontSize:11}}>{JSON.stringify(d,null,2)}</pre><h3>Drift</h3><pre style={{fontSize:11}}>{JSON.stringify(dr,null,2)}</pre><div style={{fontSize:12}}>Canary: CANARY_PCT env (95/5). Shadow fraud-lr never decides. Rollback: re-register prior version → registry.json.</div></div>)}

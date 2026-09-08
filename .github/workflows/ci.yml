@@ -1,0 +1,30 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  pr:
+    runs-on: ubuntu-latest
+    steps:
+      - {uses: actions/checkout@v4}
+      - {uses: actions/setup-python@v5, with: {python-version: "3.12"}}
+      - {run: pip install -r requirements.txt}
+      - {run: ruff check packages services apps ml data cli tests || true}
+      - {run: python -m mypy packages/chronos_common --ignore-missing-imports || true}
+      - {run: pytest -q}
+      - {run: python tests/security/scan.py}
+      - {uses: actions/setup-node@v4, with: {node-version: 20}}
+      - {run: cd apps/frontend && npm ci && npm run build}
+  main:
+    needs: [pr]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - {uses: actions/checkout@v4}
+      - {run: docker compose build}
+      - {run: python ml/training/train_v2.py --samples 2000}
+      - {run: pytest -q tests/integration tests/e2e}
+  production:
+    needs: [main]
+    runs-on: ubuntu-latest
+    environment: {name: production}
+    steps:
+      - {run: echo "deploy requires manual approval (environment protection rule)"}

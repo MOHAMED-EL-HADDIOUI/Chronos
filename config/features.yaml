@@ -1,0 +1,9 @@
+features:
+  - {name: transaction_velocity_5m, window: 5m, aggregation: count, group_by: [account_id]}
+  - {name: transaction_velocity_1h, window: 1h, aggregation: count, group_by: [account_id]}
+  - {name: average_amount_24h, window: 24h, aggregation: avg, field: amount, group_by: [account_id]}
+  - {name: amount_deviation, window: 24h, aggregation: zscore, field: amount, group_by: [account_id]}
+  - {name: failed_login_count_10m, window: 10m, aggregation: count, group_by: [user_id], filter: {event_type: login}}
+  - {name: unique_locations_10m, window: 10m, aggregation: unique_count, field: country, group_by: [account_id]}
+  - {name: sensor_temp_mean_5m, window: 5m, aggregation: avg, field: temperature, group_by: [sensor_id]}
+  - {name: velocity_score, window: 5m, aggregation: rate, group_by: [entity_id]}

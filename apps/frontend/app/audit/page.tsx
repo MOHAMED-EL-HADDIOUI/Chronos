@@ -1,0 +1,3 @@
+"use client";import{useEffect,useState}from"react";import Nav from"../../components/Nav";
+export default function P(){const[d,setD]=useState<any[]>([]);useEffect(()=>{fetch("http://localhost:8000/api/v1/audit",{headers:{"X-API-Key":"chronos-dev-key"}}).then(r=>r.json()).then(x=>setD(x.audit||[])).catch(()=>{})},[]);
+return(<div><Nav/><h2>Audit (immutable)</h2>{d.slice(-25).reverse().map((a:any,i:number)=>(<div key={i} style={{fontSize:11,borderBottom:"1px solid #222",padding:3}}>{a.operation||a.what} · {a.actor||a.who} · {a.tenant||a.tenant_id} · {a.trace_id}</div>))}</div>)}

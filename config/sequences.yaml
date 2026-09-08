@@ -1,0 +1,9 @@
+sequences:
+  - name: account_takeover
+    within: 15m
+    severity: HIGH
+    events: [failed_login, new_device, geo_change, password_reset, transaction]
+  - name: brute_force
+    within: 10m
+    severity: MEDIUM
+    counter: {signal: failed_login, threshold: 10}

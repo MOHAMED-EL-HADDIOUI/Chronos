@@ -1,0 +1,3 @@
+"use client";import{useEffect,useState}from"react";import{metrics}from"../../lib/api";import Nav from"../../components/Nav";
+export default function P(){const[m,setM]=useState<any>({});useEffect(()=>{metrics().then(setM).catch(()=>{})},[]);
+return(<div><Nav/><h2>Pipelines</h2><div className="card"><pre style={{fontSize:12}}>{JSON.stringify(m.kafka_lag||{},null,2)}</pre><div style={{fontSize:12}}>processed: {m.processed} · failed: {m.failed} · eps: {m.events_per_sec}</div></div></div>)}

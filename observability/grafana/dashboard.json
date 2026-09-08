@@ -1,0 +1,1 @@
+{"title":"CHRONOS Overview","panels":[{"title":"events/sec"},{"title":"p50/p95 latency"},{"title":"kafka lag"},{"title":"model drift"}]}

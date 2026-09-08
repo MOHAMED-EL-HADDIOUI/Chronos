@@ -1,0 +1,9 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: "{{ .Release.Name }}-api"}
+spec: {replicas: {{ .Values.replicaCount }}, selector: {matchLabels: {app: chronos}}, template: {metadata: {labels: {app: chronos}}, spec: {containers: [{name: api, image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}", ports: [{containerPort: 8000}]}]}}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: "{{ .Release.Name }}-api"}
+spec: {selector: {app: chronos}, ports: [{port: 8000}]}

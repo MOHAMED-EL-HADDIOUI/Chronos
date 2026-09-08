@@ -1,0 +1,23 @@
+{
+  "test": "scale",
+  "workers": 1,
+  "env": {
+    "cpu": 8,
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10",
+    "model": "fraud-hgb-4.1.0",
+    "config": {
+      "mode": "auto"
+    },
+    "docker": "29.6.2",
+    "git": null
+  },
+  "input_rate": 6.9,
+  "throughput": 6.9,
+  "p50": 2660.7,
+  "p95": 5032.5,
+  "p99": 5839.8,
+  "errors": 0,
+  "error_rate": 0.0,
+  "seconds": 144.0
+}

@@ -1,0 +1,13 @@
+topics:
+  - {name: chronos.events.raw, partitions: 6, replication: 1, retention_ms: 604800000}
+  - {name: chronos.events.validated, partitions: 6, retention_ms: 604800000}
+  - {name: chronos.events.enriched, partitions: 6, retention_ms: 604800000}
+  - {name: chronos.features, partitions: 6, retention_ms: 604800000}
+  - {name: chronos.predictions, partitions: 6, retention_ms: 604800000}
+  - {name: chronos.anomalies, partitions: 3, retention_ms: 604800000}
+  - {name: chronos.alerts, partitions: 3, retention_ms: 604800000}
+  - {name: chronos.decisions, partitions: 3, retention_ms: 604800000}
+  - {name: chronos.actions, partitions: 3, retention_ms: 604800000}
+  - {name: chronos.feedback, partitions: 3, retention_ms: 604800000}
+  - {name: chronos.audit, partitions: 3, retention_ms: 2592000000}
+  - {name: chronos.dlq, partitions: 1, retention_ms: 2592000000}

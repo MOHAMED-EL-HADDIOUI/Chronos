@@ -1,0 +1,48 @@
+                 CHRONOS
+                    │
+          ┌─────────┴─────────┐
+          │                   │
+       FRONTEND            BACKEND
+       Next.js             FastAPI
+       TypeScript          Python
+          │                   │
+          └─────────┬─────────┘
+                    │
+                 KAFKA
+                    │
+               APACHE FLINK
+                    │
+          ┌─────────┴─────────┐
+          │                   │
+      FEATURE STORE        DATA LAKE
+      Redis/Feast          S3/MinIO
+          │                   │
+          └─────────┬─────────┘
+                    │
+               ML PLATFORM
+          MLflow + XGBoost
+                    │
+                    ▼
+              INFERENCE API
+                    │
+                    ▼
+                LLM/RAG
+                    │
+                    ▼
+             DECISION ENGINE
+                    │
+                    ▼
+          ACTIONS / INCIDENTS
+                    │
+          ┌─────────┴─────────┐
+          │                   │
+      PostgreSQL          OpenSearch
+          │                   │
+          └─────────┬─────────┘
+                    │
+          OBSERVABILITY
+     Prometheus + Grafana
+       OpenTelemetry
+                    │
+                 CLOUD
+     Docker + Kubernetes + Terraform

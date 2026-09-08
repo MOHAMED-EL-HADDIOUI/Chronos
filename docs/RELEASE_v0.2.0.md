@@ -1,0 +1,2 @@
+# v0.2.0 Scale+HA
+Features: fast/deep paths, async LLM queue, batched audit, PG pool, Redis LRU cache, quotas+ratelimit, JWT rotation, toolgate, modelops, backup/migrate, SLO/alerts, KEDA, Flink conf, prod compose. Fixes: asyncio import, KS impl, HGB explain, malformed-400, sqlite pool args. Breaking: none (additive). Migrations: 001/002 auto. Rollback: redeploy v0.1.0 image tag.

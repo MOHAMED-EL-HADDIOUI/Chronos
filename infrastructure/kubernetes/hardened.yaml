@@ -1,0 +1,37 @@
+# Production hardening patch (spec 32/33): anti-affinity, probes, PDB, securityContext, resources
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: api-gateway}
+spec:
+  replicas: 3
+  template:
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - {weight: 100, podAffinityTerm: {labelSelector: {matchLabels: {app: api-gateway}}, topologyKey: kubernetes.io/hostname}}
+      topologySpreadConstraints:
+        - {maxSkew: 1, topologyKey: zone, whenUnsatisfiable: ScheduleAnyway, labelSelector: {matchLabels: {app: api-gateway}}}
+      containers:
+        - name: api
+          image: chronos/api-gateway:GIT_SHA
+          ports: [{containerPort: 8000}]
+          resources: {requests: {cpu: 500m, memory: 1Gi}, limits: {cpu: "2", memory: 2Gi}}
+          startupProbe: {httpGet: {path: /live, port: 8000}, failureThreshold: 30, periodSeconds: 5}
+          livenessProbe: {httpGet: {path: /live, port: 8000}, periodSeconds: 15}
+          readinessProbe: {httpGet: {path: /ready, port: 8000}, periodSeconds: 10}
+          securityContext: {runAsNonRoot: true, runAsUser: 10001, allowPrivilegeEscalation: false, readOnlyRootFilesystem: false}
+          volumeMounts: [{name: data, mountPath: /app/lake}, {name: data, mountPath: /app/chronos.db, subPath: chronos.db}]
+      volumes: [{name: data, emptyDir: {}}]
+      serviceAccountName: chronos
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: prediction-service}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: prediction-service}
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - {type: Pods, pods: {metric: {name: http_requests_per_second}, target: {type: AverageValue, averageValue: 500}}}
+    - {type: Resource, resource: {name: cpu, target: {type: Utilization, averageUtilization: 70}}}

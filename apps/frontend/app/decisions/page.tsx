@@ -1,0 +1,3 @@
+"use client";import{useEffect,useState}from"react";import{decisions}from"../../lib/api";import Nav from"../../components/Nav";
+export default function P(){const[d,setD]=useState<any[]>([]);useEffect(()=>{decisions().then(x=>setD(x.decisions||[])).catch(()=>{})},[]);
+return(<div><Nav/><h2>Decisions</h2>{d.slice(-30).reverse().map((x:any)=>(<div className="card" key={x.decision_id} style={{marginBottom:8,fontSize:12}}><b>{x.recommendation}</b> · {x.policy} · conf {x.confidence} · {x.human_status}<div style={{opacity:.7}}>{x.reason}</div><div>evidence: {(x.evidence||[]).join("; ")}</div></div>))}</div>)}

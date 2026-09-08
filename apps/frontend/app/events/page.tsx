@@ -1,0 +1,3 @@
+"use client";import{useEffect,useState}from"react";import Nav from"../../components/Nav";
+export default function P(){const[ev,setEv]=useState<any[]>([]);useEffect(()=>{fetch("http://localhost:8000/api/v1/events",{headers:{"X-API-Key":"chronos-dev-key"}}).then(r=>r.json()).then(d=>setEv(d.events||[])).catch(()=>{})},[]);
+return(<div><Nav/><h2>Events</h2>{ev.slice(-30).reverse().map((e:any)=>(<div key={e.event_id} style={{fontSize:12,padding:4,borderBottom:"1px solid #222"}}><a href={`/events/${e.event_id}`}>{e.event_id.slice(0,8)}</a> · {e.event_type} · {e.entity_id} · risk {+((e.risk||0)).toFixed(2)} · {e.decision}</div>))}</div>)}

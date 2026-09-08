@@ -1,0 +1,17 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY packages ./packages
+COPY services ./services
+COPY apps ./apps
+COPY config ./config
+COPY ml ./ml
+COPY cli ./cli
+COPY streaming ./streaming
+COPY data ./data
+COPY infrastructure/docker/serve.py ./serve.py
+COPY infrastructure/docker/shim_app.py ./shim_app.py
+ENV PYTHONPATH=/app/packages:/app
+ENV OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+CMD ["python", "/app/serve.py"]

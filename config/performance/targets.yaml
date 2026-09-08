@@ -1,0 +1,4 @@
+performance:
+  targets: {throughput: 10000, max_error_rate: 0.001, max_p95_ms: 250, max_consumer_lag: 10000}
+latency_budgets_ms: {gateway: 20, stream: 50, feature: 20, ml: 20, decision: 20}
+# LLM excluded from fast path; deep path budget 8000ms.

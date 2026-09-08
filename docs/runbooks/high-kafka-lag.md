@@ -1,0 +1,2 @@
+# high-kafka-lag
+Symptoms: lag>10k. Diagnosis: GET /api/v1/metrics kafka_lag; redpanda console. Commands: scale stream workers (KEDA does it); add partitions. Mitigation: shed low-priority tenants via quotas. Recovery: lag drains; verify. Postmortem: template.

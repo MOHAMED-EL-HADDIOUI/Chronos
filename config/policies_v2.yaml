@@ -1,0 +1,29 @@
+policies:
+  - id: fraud-critical-block
+    version: 2
+    tenants: ["*"]
+    llm: skip
+    conditions: {all: [{field: prediction.fraud_probability, operator: ">=", value: 0.90}]}
+    outcome: {action: BLOCK, severity: CRITICAL}
+    human_approval: false
+  - id: fraud-high-risk
+    version: 4
+    tenants: ["*"]
+    llm: required
+    conditions: {all: [{field: prediction.fraud_probability, operator: ">=", value: 0.70}]}
+    outcome: {action: REVIEW, severity: HIGH}
+    human_approval: true
+  - id: iot-critical
+    version: 2
+    tenants: ["*"]
+    llm: required
+    conditions: {all: [{field: prediction.anomaly_score, operator: ">=", value: 0.85}]}
+    outcome: {action: CREATE_INCIDENT, severity: HIGH}
+    human_approval: true
+  - id: default_allow
+    version: 1
+    tenants: ["*"]
+    llm: skip
+    conditions: {all: []}
+    outcome: {action: ALLOW, severity: LOW}
+    human_approval: false

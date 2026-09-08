@@ -1,0 +1,4 @@
+apiVersion: v2
+name: chronos
+version: 0.1.0
+description: CHRONOS Real-Time Intelligence Engine

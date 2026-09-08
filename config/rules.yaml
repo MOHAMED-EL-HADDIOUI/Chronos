@@ -1,0 +1,8 @@
+rules:
+  - name: suspicious_velocity
+    when: {all: [{feature: transactions_5m, operator: ">", value: 10}, {feature: average_amount, operator: ">", value: 1000}]}
+    then: {action: CREATE_ALERT, severity: HIGH}
+  - name: account_takeover_sequence
+    sequence: [failed_login, new_device, new_country, password_reset, large_transaction]
+    window: 30m
+    then: {action: CREATE_INCIDENT, severity: CRITICAL}

@@ -1,0 +1,2 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{background:#0a0e14;color:#e6edf3}.card{background:#11161f;border:1px solid #1f2937;border-radius:12px;padding:16px}

@@ -1,0 +1,12 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: stream-processor}
+spec:
+  scaleTargetRef: {name: stream-processor}
+  pollingInterval: 15
+  minReplicaCount: 2
+  maxReplicaCount: 12
+  triggers:
+    - type: kafka
+      metadata: {bootstrapServers: redpanda:9092, consumerGroup: chronos-stream-v1,
+        topic: chronos.events.raw, lagThreshold: "1000", activationLagThreshold: "100"}

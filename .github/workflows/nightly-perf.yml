@@ -1,0 +1,12 @@
+name: nightly-perf
+on: {schedule: [{cron: "0 3 * * *"}], workflow_dispatch: {}}
+jobs:
+  perf:
+    runs-on: ubuntu-latest
+    steps:
+      - {uses: actions/checkout@v4}
+      - {uses: actions/setup-python@v5, with: {python-version: "3.12"}}
+      - {run: pip install -r requirements.txt}
+      - {run: python ml/training/train_v2.py --samples 2000}
+      - {run: pytest -q tests/perf/test_regression.py tests/unit/test_phase6.py}
+      - {run: python tests/perf/bench_ml.py | tee reports/scale/history/nightly-ml.txt}

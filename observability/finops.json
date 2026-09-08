@@ -1,0 +1,1 @@
+{"note":"ESTIMATES, not bills","per_1k_events":{"compute_usd":0.004,"kafka_usd":0.001,"storage_usd":0.0005},"llm_per_1k_calls_usd":0.21,"series":["events_processed","cost_per_event","llm_cost_per_event","ml_cost_per_event","storage_growth"]}

@@ -1,0 +1,21 @@
+{
+  "rate": 400,
+  "duration": "60s",
+  "sent": 22080,
+  "actual_rate": 37.1,
+  "p50_ms": 455.0,
+  "p95_ms": 5367.5,
+  "p99_ms": 12499.2,
+  "errors": 138,
+  "error_rate": 0.00625,
+  "actions": {
+    "BLOCK": 979,
+    "ALLOW": 19906,
+    "REVIEW": 1057
+  },
+  "processed_sum": 48135,
+  "pg_before": 72987,
+  "pg_after": "ERR Command '['docker', 'exec', 'chronos-postgres-1', 'psql', '-U', 'chronos', '-tAc",
+  "pg_added": null,
+  "seconds": 590.7
+}

@@ -1,0 +1,4 @@
+"use client";import{useEffect,useState}from"react";import Nav from"../../components/Nav";
+export default function P(){const[h,setH]=useState<any>({});const[r,setR]=useState<any>({});
+useEffect(()=>{fetch("http://localhost:8000/health").then(x=>x.json()).then(setH).catch(()=>{});fetch("http://localhost:8000/ready").then(x=>x.json()).then(setR).catch(()=>{})},[]);
+return(<div><Nav/><h2>System</h2><div className="card"><pre style={{fontSize:11}}>health={JSON.stringify(h)} ready={JSON.stringify(r)}</pre><div style={{fontSize:12}}>/health · /ready · /live · /metrics (Prometheus) · traces: HTTP→Kafka→stream→features→ML→LLM→decision→action</div></div></div>)}

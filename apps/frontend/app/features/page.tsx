@@ -1,0 +1,3 @@
+"use client";import{useEffect,useState}from"react";import Nav from"../../components/Nav";
+export default function P(){const[d,setD]=useState<any>({});useEffect(()=>{fetch("http://localhost:8002/api/v1/features/demo-acc",{"headers":{"X-API-Key":"chronos-dev-key"}} as any).then(r=>r.json()).then(setD).catch(()=>setD({note:"start feature-service :8002"}))},[]);
+return(<div><Nav/><h2>Features</h2><div className="card"><pre style={{fontSize:11}}>{JSON.stringify(d,null,2)}</pre></div><div style={{fontSize:12}}>Registry: GET :8002/api/v1/features/definitions/{"{name}"} + /versions · lineage tracked.</div></div>)}

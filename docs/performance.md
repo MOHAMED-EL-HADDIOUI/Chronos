@@ -1,0 +1,2 @@
+# PERFORMANCE
+Measured: HGB p50 2.1ms (batch 0.095ms/ev), features ~0.005ms, PG batch 138x, Kafka produce 28.5k/s / consume 27k/s, gateway local ~25/s single worker, 12.8/s x4 procs (GIL-bound → replicas). Budgets in config/performance/targets.yaml. Bench harness: tests/scale + tests/perf.
